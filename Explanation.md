@@ -5,13 +5,13 @@ This project is a Node.js application that leverages the Google Cloud Vision API
 
 ## Technologies Used
 
-**Node.js: ** JavaScript runtime for building the server.
+**Node.js: **JavaScript runtime for building the server.
 
 **Express:**  Web framework for Node.js to handle HTTP requests.
 
 **express-fileupload:** Middleware for handling file uploads.
 
-**@google-cloud/vision: **Google Cloud Vision API client for image processing.
+**@google-cloud/vision:** Google Cloud Vision API client for image processing.
 
 **HTML/CSS/JavaScript:** Front-end technologies for creating the user interface.
 
