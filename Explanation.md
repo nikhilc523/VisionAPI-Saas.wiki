@@ -34,28 +34,28 @@ Front-end technologies for creating the user interface.
 
 **node_modules/**: This directory contains all the installed Node.js packages that the application depends on, including Express, file-upload handling libraries, and the Google Cloud Vision client.
 
-Code Explanation
+## Code Explanation
 
-**1. Server Setup:**
+### 1. Server Setup:
 
 The server uses Express.js for handling HTTP requests. It listens on port 3000 for incoming connections.
 The express-fileupload middleware is used to facilitate file uploads from the client side.
 
-**2. Root Route:**
+### 2. Root Route:
 
 When a user accesses the root URL (/), the server responds by sending the index.html file. This file serves as the front end for the application.
 
-**3. Google Cloud Vision Client:**
+### 3. Google Cloud Vision Client:
 
 A client for Google Cloud Vision is instantiated, enabling the server to send image data to the Vision API for label detection.
 
-**4. Image Upload Handling:**
+### 4. Image Upload Handling:
 
 When a user uploads an image via the /upload POST route, the server checks if a file was included in the request.
 If no file is uploaded, a 400 status code is returned with an error message.
 If a file is present, the server uses the Vision API to perform label detection on the uploaded image. The results are extracted and sent back to the client in JSON format.
 
-**5. Frontend Interaction:**
+### 5. Frontend Interaction:
 
 The HTML file contains a button that triggers the upload process. When the button is clicked, JavaScript gathers the selected image and sends it to the server.
 After receiving the label data from the server, the JavaScript updates the user interface to display the detected labels.
