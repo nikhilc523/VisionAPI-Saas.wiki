@@ -54,3 +54,80 @@ If a file is present, the server uses the Vision API to perform label detection 
 
 The HTML file contains a button that triggers the upload process. When the button is clicked, JavaScript gathers the selected image and sends it to the server.
 After receiving the label data from the server, the JavaScript updates the user interface to display the detected labels.
+
+
+
+## Deployment to Google App Engine (GAE)
+
+This section outlines the steps to deploy the Node.js application to Google App Engine (GAE). Follow these instructions to get your application running in the cloud.
+
+### Prerequisites
+
+**Google Cloud Account**: Ensure you have a Google Cloud account. If you don’t have one, you can create it [here](https://cloud.google.com/).
+
+**Google Cloud SDK**: Install the Google Cloud SDK on your local machine. You can download it from this link.
+
+**Project Setup**: Create a new project in the Google Cloud Console and note the project ID, as you will need it during deployment.
+
+### Steps for Deployment
+
+**Enable Billing:**
+
+1. Go to the Billing page in the Google Cloud Console.
+1. Select or create a billing account and link it to your project. Enabling billing is essential to allow your application to utilize Google Cloud services.
+
+**Set Up the Google Cloud Project:**
+
+* Open the Google Cloud Console.
+* Create a new project (or select an existing one) and enable the App Engine API.
+
+**Manage Admin Roles:**
+
+* Navigate to the IAM & Admin page.
+* Here, you can assign roles to users who need access to your project. For deployment, you may need to grant roles such as:
+* Viewer: Allows users to view resources.
+* Editor: Grants permissions to modify resources.
+* App Engine Admin: Enables users to deploy and manage App Engine applications.
+* Click "Add" to invite users by email and assign appropriate roles based on their responsibilities.
+
+**Initialize App Engine:**
+
+In your terminal, navigate to your project directory (where app.js and app.yaml are located).
+Run the following command to initialize App Engine for your project:
+
+
+`gcloud app create --project=[YOUR_PROJECT_ID]`
+
+Replace` [YOUR_PROJECT_ID]` with your actual project ID.
+
+**Prepare Your Application:**
+
+Ensure your app.yaml file is correctly configured. It should specify the runtime (Node.js) and any necessary environment variables.
+Deploy the Application:
+
+Use the following command to deploy your application:
+
+`gcloud app deploy`
+
+This command will upload your application code to Google App Engine and make it accessible on the web.
+
+**Access Your Deployed Application:**
+
+After deployment, you can access your application at the following URL:
+
+`https://[YOUR_PROJECT_ID].appspot.com`
+
+Replace `[YOUR_PROJECT_ID]` with your project ID.
+
+### Additional Configuration (Optional)
+
+**Environment Variables:** If your application requires any sensitive information or configuration settings, you can set environment variables in the Google Cloud Console under your App Engine settings.
+
+### Troubleshooting
+
+If you encounter issues during deployment, check the logs for your App Engine instance in the Google Cloud Console. The logs can provide insights into any errors or configuration problems.
+Ensure that all dependencies listed in your package.json file are correctly installed and specified.
+
+### Conclusion
+
+By following these steps, you can successfully deploy your Node.js application to Google App Engine, making it accessible to users worldwide. This deployment process leverages the capabilities of Google Cloud to scale and manage your application effortlessly.
